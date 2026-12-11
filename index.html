@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>H Mallesha portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for a data analyst, with a summary, key figures, skills, work experience, projects, education and contact links. Clean Swiss-style layout in white, black and signal red with a drawn business-intelligence dashboard illustration. Also known as a resume site, CV page or personal homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--grey:light-dark(#6b6b6b,#a3a3a3);--line:light-dark(#e3e3e3,#2a2a2a);--soft:light-dark(#f4f4f4,#181818);--red:light-dark(#e4002b,#ff3b55);--scr:light-dark(#fafafa,#151515)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,7vw,76px);letter-spacing:-.02em}
+h2{font-size:clamp(30px,4vw,48px);letter-spacing:-.01em}
+h3{font-size:20px;line-height:1.2}
+p{margin:0 0 1em;max-width:68ch}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.rule{border-top:6px solid var(--ink)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;min-height:60px}
+nav b{font-stretch:112%;font-weight:800;font-size:18px;flex:none}
+nav .scroll{display:flex;gap:4px;margin-left:auto;white-space:nowrap}
+nav .scroll a{text-decoration:none;padding:10px 12px;color:var(--grey);font-size:15px}
+nav .scroll a:hover{color:var(--ink)}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,4vw,64px);align-items:center}
+.role{font-size:clamp(20px,2.4vw,26px);font-weight:600;margin:14px 0 18px}
+.role span{color:var(--red)}
+.hero p{color:var(--grey);font-size:17px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:2px solid var(--ink);text-decoration:none;font-weight:700;font-size:15px}
+.btn.p{background:var(--ink);color:var(--bg)}
+.btn:hover{border-color:var(--red)}
+.btn.p:hover{background:var(--red);border-color:var(--red);color:#fff}
+.art svg{width:100%;height:auto;display:block}
+.art small{display:block;color:var(--grey);font-size:13px;margin-top:8px}
+
+/* figures */
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:6px solid var(--ink)}
+.fig{padding:22px 18px 6px 0;border-right:1px solid var(--line);margin-right:18px}
+.fig:last-child{border-right:0}
+.fig strong{display:block;font-stretch:112%;font-weight:800;font-size:clamp(44px,6vw,72px);line-height:1}
+.fig:nth-child(2) strong{color:var(--red)}
+.fig span{display:block;color:var(--grey);font-size:15px;margin-top:8px}
+
+/* section grid: hanging heading column */
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:clamp(20px,4vw,56px);padding-top:22px}
+.sec>header p{color:var(--grey);font-size:15px;margin-top:12px}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
+.skills h3{font-size:16px;font-stretch:100%;font-weight:700;margin-bottom:10px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.tags li{background:var(--soft);padding:6px 12px;font-size:15px}
+.tags li.k{background:var(--ink);color:var(--bg)}
+
+/* experience */
+.job{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:baseline;margin-bottom:18px}
+.job .when{color:var(--red);font-weight:700;font-size:15px}
+.job .at{grid-column:1/-1;color:var(--grey)}
+.pts{list-style:none;padding:0;margin:0;display:grid;gap:0}
+.pts li{padding:14px 0 14px 28px;border-top:1px solid var(--line);position:relative;max-width:none}
+.pts li::before{content:"";position:absolute;left:0;top:23px;width:12px;height:2px;background:var(--ink)}
+.pts li b{color:var(--red)}
+
+/* projects */
+.projs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.proj{background:var(--soft);padding:22px;display:flex;flex-direction:column}
+.proj svg{width:100%;height:auto;display:block;margin-bottom:18px}
+.proj .tool{font-size:14px;font-weight:700;color:var(--red);margin-bottom:6px}
+.proj p{font-size:15.5px;color:var(--grey);margin:10px 0 0}
+
+/* education steps */
+.steps{list-style:none;padding:0;margin:0}
+.steps li{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:6px 20px;padding:18px 0;border-top:1px solid var(--line);align-items:baseline}
+.steps .yr{color:var(--grey);font-size:15px}
+.steps .sc{font-stretch:112%;font-weight:800;font-size:24px}
+.steps li:first-child .sc{color:var(--red)}
+.steps small{display:block;color:var(--grey);font-size:15px}
+.cert{margin-top:28px;border:2px solid var(--ink);padding:20px 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px}
+.cert .yr{font-weight:700;color:var(--red)}
+.cert p{grid-column:1/-1;color:var(--grey);margin:0;font-size:15.5px}
+
+/* contact */
+.contact{background:var(--ink);color:var(--bg)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end}
+.contact h2{font-size:clamp(34px,5vw,60px)}
+.contact p{color:light-dark(#bdbdbd,#555);margin-top:16px}
+.links{list-style:none;padding:0;margin:0}
+.links li{border-top:1px solid light-dark(#333,#ccc)}
+.links a,.links div{display:flex;justify-content:space-between;gap:16px;padding:16px 0;text-decoration:none;min-height:44px;flex-wrap:wrap}
+.links span{color:light-dark(#9a9a9a,#666);font-size:15px}
+.links b{font-weight:600;overflow-wrap:anywhere}
+.links a:hover b{color:var(--red)}
+.links button{font:inherit;font-size:14px;background:none;border:1px solid currentColor;color:inherit;padding:4px 10px;cursor:pointer;min-height:32px}
+footer{font-size:14px;color:var(--grey);border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+@media(max-width:900px){
+ .hero .wrap{grid-template-columns:minmax(0,1fr)}
+ .sec{grid-template-columns:minmax(0,1fr)}
+ .projs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .contact .wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:640px){
+ nav .scroll{display:none}
+ .figs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fig:nth-child(2){border-right:0}
+ .skills,.projs{grid-template-columns:minmax(0,1fr)}
+ .steps li{grid-template-columns:minmax(0,1fr) auto}
+ .steps .yr{grid-column:1/-1}
+ .cert{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap band" style="padding-block:0">
+ <b>H Mallesha</b>
+ <div class="scroll">
+  <a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
+ </div>
+</div></nav>
+
+<header class="band hero"><div class="wrap">
+ <div>
+  <h1>H Mallesha</h1>
+  <div class="role">Data Analyst <span>·</span> Power BI, SQL &amp; Excel</div>
+  <p>Data Analyst with 2+ years of experience in sales and portfolio reporting. I build dashboards, track sales performance and pipeline KPIs, find trends and run root-cause analysis. I automate reporting, improve data accuracy and deliver insights that business stakeholders can act on, within tight deadlines.</p>
+  <div class="cta">
+   <a class="btn p" href="#projects">See my projects</a>
+   <a class="btn" href="https://www.linkedin.com/in/mallesh-honnappa">LinkedIn</a>
+   <a class="btn" href="https://github.com/mallesh8660">GitHub</a>
+  </div>
+ </div>
+ <div class="art">
+  <svg viewBox="0 0 640 440" role="img" aria-label="Illustration of a sales and portfolio dashboard on a monitor">
+   <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--red)" stop-opacity=".28"/><stop offset="1" stop-color="var(--red)" stop-opacity="0"/></linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b2b2b"/><stop offset="1" stop-color="#111"/></linearGradient>
+   </defs>
+   <!-- shadow -->
+   <ellipse cx="330" cy="425" rx="210" ry="10" fill="var(--ink)" opacity=".12"/>
+   <!-- stand -->
+   <path d="M290 368 L370 368 L382 418 L278 418 Z" fill="#2a2a2a"/>
+   <path d="M330 368 L370 368 L382 418 L336 418 Z" fill="#1a1a1a"/>
+   <rect x="250" y="414" width="160" height="8" rx="4" fill="#333"/>
+   <!-- monitor -->
+   <rect x="20" y="10" width="600" height="364" rx="14" fill="url(#g2)"/>
+   <rect x="22" y="12" width="596" height="2" rx="1" fill="#555"/>
+   <rect x="36" y="26" width="568" height="332" rx="4" fill="var(--scr)"/>
+   <!-- top bar -->
+   <rect x="36" y="26" width="568" height="30" fill="var(--ink)"/>
+   <text x="52" y="46" font-family="Archivo,Arial" font-size="13" font-weight="700" fill="var(--bg)">Sales &amp; portfolio overview</text>
+   <rect x="520" y="35" width="72" height="12" rx="6" fill="var(--red)"/>
+   <!-- KPI cards -->
+   <g font-family="Archivo,Arial">
+    <rect x="50" y="68" width="128" height="58" fill="var(--bg)" stroke="var(--line)"/>
+    <text x="60" y="86" font-size="11" fill="var(--grey)">Sales YTD</text>
+    <rect x="60" y="96" width="70" height="16" fill="var(--ink)"/>
+    <rect x="186" y="68" width="128" height="58" fill="var(--bg)" stroke="var(--line)"/>
+    <text x="196" y="86" font-size="11" fill="var(--grey)">MoM growth</text>
+    <path d="M198 114 L218 106 L236 110 L256 98 L276 100 L300 90" fill="none" stroke="var(--red)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="322" y="68" width="128" height="58" fill="var(--bg)" stroke="var(--line)"/>
+    <text x="332" y="86" font-size="11" fill="var(--grey)">Collections</text>
+    <rect x="332" y="96" width="96" height="8" fill="var(--soft)"/><rect x="332" y="96" width="74" height="8" fill="var(--ink)"/>
+    <rect x="332" y="108" width="96" height="8" fill="var(--soft)"/><rect x="332" y="108" width="52" height="8" fill="var(--grey)"/>
+    <rect x="458" y="68" width="132" height="58" fill="var(--bg)" stroke="var(--line)"/>
+    <text x="468" y="86" font-size="11" fill="var(--grey)">Conversion rate</text>
+    <circle cx="560" cy="102" r="16" fill="none" stroke="var(--soft)" stroke-width="7"/>
+    <circle cx="560" cy="102" r="16" fill="none" stroke="var(--red)" stroke-width="7" stroke-dasharray="66 100" transform="rotate(-90 560 102)"/>
+    <rect x="468" y="98" width="52" height="10" fill="var(--ink)"/>
+    <!-- line chart -->
+    <rect x="50" y="136" width="336" height="208" fill="var(--bg)" stroke="var(--line)"/>
+    <text x="62" y="156" font-size="12" font-weight="700" fill="var(--ink)">Sales trend vs target</text>
+    <g stroke="var(--line)"><line x1="62" y1="190" x2="374" y2="190"/><line x1="62" y1="230" x2="374" y2="230"/><line x1="62" y1="270" x2="374" y2="270"/><line x1="62" y1="310" x2="374" y2="310"/></g>
+    <path d="M62 300 L100 284 L138 290 L176 262 L214 268 L252 240 L290 248 L328 214 L374 196 L374 326 L62 326 Z" fill="url(#g1)"/>
+    <path d="M62 300 L100 284 L138 290 L176 262 L214 268 L252 240 L290 248 L328 214 L374 196" fill="none" stroke="var(--red)" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M62 280 L374 210" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5"/>
+    <circle cx="290" cy="248" r="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/>
+    <rect x="236" y="258" width="108" height="24" fill="var(--ink)"/>
+    <text x="244" y="274" font-size="11" fill="var(--bg)">Dip: root cause found</text>
+    <!-- bar chart -->
+    <rect x="396" y="136" width="194" height="208" fill="var(--bg)" stroke="var(--line)"/>
+    <text x="408" y="156" font-size="12" font-weight="700" fill="var(--ink)">Delinquency by region</text>
+    <g fill="var(--ink)">
+     <rect x="410" y="176" width="150" height="16"/><rect x="410" y="204" width="118" height="16"/><rect x="410" y="232" width="96" height="16" fill="var(--red)"/><rect x="410" y="260" width="74" height="16"/><rect x="410" y="288" width="52" height="16"/><rect x="410" y="316" width="36" height="16"/>
+    </g>
+   </g>
+  </svg>
+  <small>Illustration of the kind of dashboard I build</small>
+ </div>
+</div></header>
+
+<section class="band" style="padding-top:0"><div class="wrap figs">
+ <div class="fig"><strong>2+</strong><span>years in sales and portfolio reporting</span></div>
+ <div class="fig"><strong>30%</strong><span>less reporting time through automation</span></div>
+ <div class="fig"><strong>4</strong><span>end-to-end analytics projects</span></div>
+ <div class="fig"><strong>8.0</strong><span>CGPA, Bachelor of Computer Applications</span></div>
+</div></section>
+
+<section class="band" id="skills" style="padding-top:0"><div class="wrap sec rule">
+ <header><h2>Skills</h2><p>Tools I use every day, and what I use them for.</p></header>
+ <div class="skills" id="skl"></div>
+</div></section>
+
+<section class="band" id="experience" style="padding-top:0"><div class="wrap sec rule">
+ <header><h2>Experience</h2></header>
+ <div>
+  <div class="job"><h3>Data Analyst</h3><div class="when">Sep 2024 – present</div><div class="at">Loan2wheels</div></div>
+  <ul class="pts">
+   <li>Built and delivered Power BI dashboards and Excel reports on sales trends, collections and portfolio performance for business and leadership teams.</li>
+   <li>Tracked monthly sales KPIs, delinquency ratios and loan maturity trends using SQL and Excel; flagged variances against targets.</li>
+   <li>Performed trend and root-cause analysis on performance dips, enabling the business team to take corrective action.</li>
+   <li>Designed data models and DAX measures (YTD, MoM growth, conversion rate) for consistent, accurate reporting.</li>
+   <li>Automated recurring reports, <b>reducing reporting time by 30%</b> and improving data accuracy.</li>
+   <li>Collaborated with cross-functional teams to resolve data discrepancies and meet reporting deadlines.</li>
+  </ul>
+ </div>
+</div></section>
+
+<section class="band" id="projects" style="padding-top:0"><div class="wrap sec rule">
+ <header><h2>Projects</h2><p>Self-directed analyses on public datasets, from cleaning to dashboard.</p></header>
+ <div class="projs">
+  <article class="proj">
+   <svg viewBox="0 0 200 110" aria-hidden="true"><rect width="200" height="110" fill="var(--bg)"/><path d="M30 20 L70 14 L92 30 L86 58 L58 70 L28 52 Z" fill="var(--ink)"/><path d="M96 30 L140 22 L168 44 L150 76 L104 70 Z" fill="var(--red)"/><path d="M40 76 L90 74 L98 98 L50 100 Z" fill="var(--grey)"/><path d="M110 80 L160 84 L170 100 L118 100 Z" fill="var(--line)"/></svg>
+   <div class="tool">Power BI</div>
+   <h3>Crime Data Analysis</h3>
+   <p>Cleaned and modeled public datasets; built DAX KPIs and an interactive dashboard showing regional trends, crime types and rates to support decision-making.</p>
+  </article>
+  <article class="proj">
+   <svg viewBox="0 0 200 110" aria-hidden="true"><rect width="200" height="110" fill="var(--bg)"/><g fill="var(--bg)" stroke="var(--ink)" stroke-width="2"><rect x="18" y="18" width="70" height="74"/><rect x="112" y="18" width="70" height="74"/></g><rect x="18" y="18" width="70" height="16" fill="var(--ink)"/><rect x="112" y="18" width="70" height="16" fill="var(--red)"/><g fill="var(--grey)"><rect x="26" y="44" width="50" height="6"/><rect x="26" y="58" width="40" height="6"/><rect x="26" y="72" width="54" height="6"/><rect x="120" y="44" width="50" height="6"/><rect x="120" y="58" width="44" height="6"/><rect x="120" y="72" width="36" height="6"/></g><path d="M88 47 L112 61" stroke="var(--red)" stroke-width="3"/></svg>
+   <div class="tool">SQL</div>
+   <h3>Bank CRM Development</h3>
+   <p>A SQL project building a bank customer relationship management database.</p>
+  </article>
+  <article class="proj">
+   <svg viewBox="0 0 200 110" aria-hidden="true"><rect width="200" height="110" fill="var(--bg)"/><g fill="var(--ink)"><rect x="20" y="60" width="16" height="36"/><rect x="44" y="48" width="16" height="48"/><rect x="68" y="54" width="16" height="42"/><rect x="92" y="36" width="16" height="60" fill="var(--red)"/><rect x="116" y="44" width="16" height="52"/><rect x="140" y="30" width="16" height="66" fill="var(--red)"/><rect x="164" y="40" width="16" height="56"/></g><path d="M20 30 L60 22 L100 26 L140 14 L180 18" fill="none" stroke="var(--grey)" stroke-width="2" stroke-dasharray="4 4"/></svg>
+   <div class="tool">SQL &amp; Power BI</div>
+   <h3>Bank CRM Analysis</h3>
+   <p>Used CTEs, subqueries and null handling to analyze customer data; ran monthly and yearly churn analysis to identify high-risk segments and retention trends.</p>
+  </article>
+  <article class="proj">
+   <svg viewBox="0 0 200 110" aria-hidden="true"><rect width="200" height="110" fill="var(--bg)"/><circle cx="56" cy="55" r="34" fill="none" stroke="var(--line)" stroke-width="16"/><circle cx="56" cy="55" r="34" fill="none" stroke="var(--red)" stroke-width="16" stroke-dasharray="120 214" transform="rotate(-90 56 55)"/><circle cx="56" cy="55" r="34" fill="none" stroke="var(--ink)" stroke-width="16" stroke-dasharray="60 214" stroke-dashoffset="-120" transform="rotate(-90 56 55)"/><g fill="var(--ink)"><rect x="110" y="24" width="72" height="10"/><rect x="110" y="44" width="56" height="10" fill="var(--red)"/><rect x="110" y="64" width="44" height="10"/><rect x="110" y="84" width="30" height="10" fill="var(--grey)"/></g></svg>
+   <div class="tool">Excel</div>
+   <h3>Zomato Restaurant Analysis</h3>
+   <p>Built an interactive Excel dashboard with slicers and charts on ratings, cuisines and country-level data; recommended new expansion markets.</p>
+  </article>
+ </div>
+</div></section>
+
+<section class="band" id="education" style="padding-top:0"><div class="wrap sec rule">
+ <header><h2>Education</h2></header>
+ <div>
+  <ol class="steps">
+   <li><span class="yr">2020 – 2023</span><div><h3>Bachelor of Computer Applications (BCA)</h3><small>Govt First Grade College, T. Dasarahalli</small></div><span class="sc">8.0 CGPA</span></li>
+   <li><span class="yr">Class XII</span><div><h3>Pre-University</h3><small>Govt PU College, Malleshwaram</small></div><span class="sc">53.1%</span></li>
+   <li><span class="yr">Class X</span><div><h3>SSLC</h3><small>Karnataka Public School, Hegganahalli</small></div><span class="sc">81.6%</span></li>
+  </ol>
+  <div class="cert">
+   <h3>Data Science Certification, Newton School</h3><span class="yr">Dec 2023</span>
+   <p>Covered data analysis, statistics and visualization, with hands-on projects in SQL, Power BI and Excel analytics for real-world problem-solving.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+ <div>
+  <h2>Let's turn your data into decisions.</h2>
+  <p>Open to Data Analyst and BI roles. Reach me by email or phone, or connect on LinkedIn.</p>
+ </div>
+ <ul class="links">
+  <li><div><span>Email</span><b><a href="mailto:honnappamallesh@gmail.com" style="padding:0;display:inline;min-height:0">honnappamallesh@gmail.com</a></b><button type="button" id="cpy" data-v="honnappamallesh@gmail.com">Copy</button></div></li>
+  <li><div><span>Phone</span><b>+91 86607 56705</b><button type="button" id="cpp" data-v="+918660756705">Copy</button></div></li>
+  <li><a href="https://www.linkedin.com/in/mallesh-honnappa"><span>LinkedIn</span><b>mallesh-honnappa</b></a></li>
+  <li><a href="https://github.com/mallesh8660"><span>GitHub</span><b>mallesh8660</b></a></li>
+ </ul>
+</div></section>
+
+<footer class="band" style="padding-block:20px"><div class="wrap"><span>© 2026 H Mallesha</span><span>Data Analyst · Power BI · SQL · Excel</span></div></footer>
+
+<script>
+{
+ const skills=[
+  {t:'Technical tools',k:['Power BI','SQL'],v:['MySQL','SQL Server','Microsoft Excel','Pivot Tables','VLOOKUP','Excel dashboards']},
+  {t:'Languages',k:['SQL','DAX'],v:[]},
+  {t:'Core competencies',k:['Sales reporting','KPI tracking'],v:['Trend & root-cause analysis','Data modeling (star schema)','Data cleaning','Reporting automation']},
+  {t:'Soft skills',k:[],v:['Teamwork','Adaptability','Meeting deadlines','Stakeholder communication','Commitment to quality']}
+ ];
+ const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+ document.getElementById('skl').innerHTML=skills.map(g=>`<div><h3>${g.t}</h3><ul class="tags">${g.k.map(x=>`<li class="k">${esc(x)}</li>`).join('')}${g.v.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+ for(const id of ['cpy','cpp']){
+  const b=document.getElementById(id);
+  b.addEventListener('click',async()=>{
+   try{await navigator.clipboard.writeText(b.dataset.v);b.textContent='Copied'}catch(e){b.textContent='Select to copy'}
+   setTimeout(()=>b.textContent='Copy',1800);
+  });
+ }
+}
+</script>
+</body>
+</html>
